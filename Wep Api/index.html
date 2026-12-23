@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="shortcut icon" href="ico/download.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Hotel Reservation System</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand text-capitalize" href="Home" data-page="Home">Hotel Booking</a>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Home" data-page="Home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Rooms" data-page="Rooms">Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="BookingRoom" data-page="BookingRoom">Booking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Lookup" data-page="Lookup">My Booking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Admin" data-page="Admin">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="container mt-4">
+        <section id="Home" class="page">
+            <div class="mt-4 p-5 bg-primary text-white rounded">
+                <h1 class="text-center text-capitalize">Welcome to Hotel booking</h1>
+                <p>Find your perfect room and enjoy a comfortable stay with our easy hotel reservation system</p>
+            </div>
+            <br>
+            <div id="demo" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="img/images (1).jpg" alt="Los Angeles" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/images.jpg" alt="Chicago" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/aman-new-york-corner-suite-bedroom2.jpg" alt="New York" class="d-block w-100">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+            <button class="btn btn-primary" data-page="Rooms">
+                Explore Rooms
+            </button>
+        </section>
+        <section id="Rooms" class="page d-none">
+            <h1>Rooms</h1>
+            <p>Browse our available hotel rooms.</p>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="availableOnly">
+                <label class="form-check-label" for="availableOnly">Show available rooms only</label>
+            </div>
+            <div id="roomsMessage"></div>
+            <div id="roomsList" class="row g-3"></div>
+        </section>
+        <section id="BookingRoom" class="page d-none">
+            <h1>Booking Room</h1>
+            <form id="bookingForm" class="mt-3" style="max-width: 500px;">
+                <div class="mb-3">
+                    <label for="roomId" class="form-label">Room ID</label>
+                    <input type="number" id="roomId" placeholder="" class="form-control" min="1" required>
+                </div>
+                <div class="mb-3">
+                    <label for="guestName" class="form-label">Guest Name</label>
+                    <input type="text" id="guestName" placeholder="Write your name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="guestEmail" class="form-label">Email</label>
+                    <input type="email" id="guestEmail" placeholder="Write your Email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-in</label>
+                    <input type="date" id="checkIn" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-out</label>
+                    <input type="date" id="checkOut" class="form-control" required>
+                </div>
+                <div id="pricePreview" class="mb-3"></div>
+                <button type="submit" class="btn btn-success"> Create Booking </button>
+            </form>
+            <div id="bookingResult" class="mt-3"></div>
+        </section>
+        <section id="Lookup" class="page d-none">
+            <h1>Find My Booking</h1>
+            <p>Enter your booking ID to view or cancel your reservation.</p>
+            <form id="lookupForm" class="d-flex gap-2 mb-3" style="max-width: 500px;">
+                <input type="text" id="lookupId" class="form-control" placeholder="BK-123456" required>
+                <button type="submit" class="btn btn-primary">Look up</button>
+            </form>
+            <div id="lookupResult"></div>
+        </section>
+        <section id="Admin" class="page d-none">
+            <h1>Admin Dashboard</h1>
+            <p>Manage rooms and view booking information.</p>
+            <div id="adminContent"></div>
+        </section>
+    </main>
+    <footer class="bg-dark text-white mt-5 py-4 fixed-bottom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Hotel Booking</h5>
+                    <p class="text-white-50 mb-0">
+                        Find your perfect room and enjoy a comfortable stay
+                        with our easy hotel reservation system.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#Home" class="text-white-50 text-decoration-none" data-page="Home">Home</a></li>
+                        <li><a href="#Rooms" class="text-white-50 text-decoration-none" data-page="Rooms">Rooms</a></li>
+                        <li><a href="#BookingRoom" class="text-white-50 text-decoration-none" data-page="BookingRoom">Booking</a></li>
+                        <li><a href="#Admin" class="text-white-50 text-decoration-none" data-page="Admin">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Contact Us</h5>
+                    <p class="text-white-50 mb-1">Email: <a class="btn text-white" href="mailto:info@hotelbooking.com">info@hotelbooking.com</a></p>
+                    <p class="text-white-50 mb-1">Phone: <a class="btn text-white" href="tel:+201000000000">+20 100 000 0000</a></p>
+                    <p class="text-white-50 mb-0">Address: Egypt</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-white-50">
+                <p class="mb-0">
+                    &copy; <span id="currentYear"></span> Hotel Booking. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/script.js"></script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

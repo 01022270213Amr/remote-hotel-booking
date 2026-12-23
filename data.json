@@ -1,0 +1,35 @@
+{
+  "rooms": {
+    "101": {
+      "number": 101,
+      "type": "single",
+      "price_per_night": 80,
+      "available": false
+    },
+    "201": {
+      "number": 201,
+      "type": "double",
+      "price_per_night": 120,
+      "available": true
+    },
+    "301": {
+      "number": 301,
+      "type": "suite",
+      "price_per_night": 250,
+      "available": true
+    }
+  },
+  "bookings": [
+    {
+      "id": "BK-001",
+      "room_number": 101,
+      "guest_name": "ggh",
+      "guest_email": "hj@gmaul.ciom",
+      "check_in": "2026-10-22",
+      "check_out": "2026-10-31",
+      "total_price": 720,
+      "status": "confirmed",
+      "nights": 9
+    }
+  ]
+}

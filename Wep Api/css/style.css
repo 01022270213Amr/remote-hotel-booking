@@ -1,0 +1,436 @@
+/* =========================
+   General Styles
+========================= */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #0b2545;
+    --accent-color: #d4a853;
+    --light-bg: #f5f7fa;
+    --text-color: #263238;
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+main.container {
+    flex: 1;
+    margin-bottom: 40px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+.page {
+    animation: fadeIn 0.35s ease-in-out;
+}
+
+.page.d-none {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   Navbar
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+    padding: 14px 24px;
+    margin-bottom: 0 !important;
+}
+
+.navbar-brand {
+    color: var(--secondary-color) !important;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.navbar-nav {
+    gap: 8px;
+}
+
+.nav-link {
+    position: relative;
+    color: #495057 !important;
+    font-weight: 600;
+    padding: 10px 14px !important;
+    border-radius: 8px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+    background-color: #eaf2ff;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+#searchInput {
+    border-radius: 8px;
+}
+
+#searchForm .btn {
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* =========================
+   Home Hero Section
+========================= */
+
+#Home>.bg-primary {
+    background: linear-gradient(135deg, #0b2545, #0d6efd) !important;
+    border-radius: 16px !important;
+    padding: 55px 30px !important;
+    box-shadow: 0 8px 24px rgba(13, 110, 253, 0.18);
+}
+
+#Home>.bg-primary h1 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 18px;
+}
+
+#Home>.bg-primary p {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    color: #edf4ff;
+    font-size: 1.1rem;
+}
+
+#Home>.btn {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* =========================
+   Bootstrap Carousel
+========================= */
+
+#demo {
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #e9ecef;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+#demo .carousel-item img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+#demo .carousel-control-prev,
+#demo .carousel-control-next {
+    width: 8%;
+}
+
+#demo .carousel-indicators button {
+    width: 30px;
+    height: 4px;
+    border-radius: 4px;
+}
+
+/* =========================
+   Rooms Section
+========================= */
+
+#Rooms>h1 {
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+}
+
+#Rooms>p {
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+#roomsList {
+    margin-top: 15px;
+}
+
+#roomsList .card {
+    border: 1px solid #e5eaf0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+#roomsList .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+#roomsList .card-body {
+    padding: 25px;
+}
+
+#roomsList .card-title {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+#roomsList .card-text {
+    color: #6c757d;
+}
+
+#roomsList .text-success {
+    font-size: 1.15rem;
+}
+
+#roomsList .btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* =========================
+   Booking Form
+========================= */
+
+#BookingRoom>h1 {
+    margin-bottom: 20px;
+}
+
+#bookingForm {
+    max-width: 600px !important;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+#bookingForm .form-label {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+#bookingForm .form-control {
+    min-height: 45px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#bookingForm .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+#bookingForm button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+#bookingResult {
+    max-width: 600px;
+}
+
+/* =========================
+   Admin Dashboard
+========================= */
+
+#Admin {
+    min-height: 350px;
+}
+
+#Admin>h1 {
+    margin-bottom: 15px;
+}
+
+#Admin>p {
+    color: #6c757d;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    position: static !important;
+    margin-top: auto !important;
+    padding: 40px 0 20px !important;
+    background: #0b1728 !important;
+    color: #ffffff;
+}
+
+footer h5 {
+    color: #ffffff;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+}
+
+footer p {
+    line-height: 1.8;
+}
+
+footer a {
+    display: inline-block;
+    padding: 3px 0;
+    transition: color 0.2s, transform 0.2s;
+}
+
+footer a:hover {
+    color: var(--accent-color) !important;
+    transform: translateX(4px);
+}
+
+footer hr {
+    opacity: 0.2;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 991.98px) {
+    .navbar {
+        padding: 12px;
+    }
+
+    .navbar-nav {
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 8px !important;
+    }
+
+    #demo .carousel-item img {
+        height: 320px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .navbar .container-fluid {
+        gap: 12px;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    #searchForm {
+        width: 100%;
+    }
+
+    #Home>.bg-primary {
+        padding: 35px 18px !important;
+    }
+
+    #demo .carousel-item img {
+        height: 240px;
+    }
+
+    #Rooms>h1 {
+        font-size: 1.8rem;
+    }
+
+    #bookingForm {
+        padding: 20px;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    #demo .carousel-item img {
+        height: 190px;
+    }
+
+    #Home>.bg-primary h1 {
+        font-size: 1.7rem;
+    }
+}
